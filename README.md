@@ -24,9 +24,8 @@ the menu automatically.
 
 The Minikube cluster `mk4` moved to its own repository, [moks-tech/kubernetes](https://github.com/moks-tech/kubernetes),
 on 2026-11-08, with the same paths: `deploy/minikube/`, `minikube-infrastructure/`, `scripts/argocd/`, the root
-wrappers (`deploy-minikube.sh`, `bootstrap-cluster.sh`, `deploy-argocd.sh`, `create-secrets.sh`,
-`harbor-pull-secret.sh`) and the workflows `check-mk-infrastructure.yml`, `create-mk-infrastructure.yml` and
-`build-harbor-images.yml`. Its quick start is in that repository's README.
+wrappers (`deploy-minikube.sh`, `bootstrap-cluster.sh`, `deploy-argocd.sh`, `create-secrets.sh`) and
+the workflows `check-mk-infrastructure.yml` and `create-mk-infrastructure.yml`. Its quick start is in that repository's README.
 
 This repository keeps:
 

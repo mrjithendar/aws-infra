@@ -9,7 +9,7 @@
 #   scripts/setup-github-org.sh --apply --remove-repo-copies   # then delete the per-repository duplicates
 #
 # Where a value comes from, first match wins:
-#   1. an environment variable of the same name (HARBOR_PASSWORD=… scripts/setup-github-org.sh --apply)
+#   1. an environment variable of the same name (AWS_ROLE_ARN=… scripts/setup-github-org.sh --apply --only AWS_ROLE_ARN)
 #   2. MK4_API_SERVER, MK4_CA_DATA: copied from the variables an existing repository already has (gh variable get)
 #   3. MK4_CI_TOKEN, MK4_CI_APPLY_TOKEN: read from the cluster, Secrets jithendar/github-ci-deployer-token and
 #      jithendar/github-ci-applier-token (kubectl, context KUBE_CONTEXT if set, else the current one after you confirm)
@@ -49,8 +49,6 @@ done
 # stay under mrjithendar and keep their own repository secrets.
 # read -d '': a heredoc inside $(…) with an apostrophe in it trips macOS's bash 3.2.
 read -r -d '' CATALOG <<'EOF' || true
-HARBOR_USERNAME|secret|required|jithendar.com moks-cms practice-programming aws-vpc ansible kubernetes tools|Harbor robot robot$jithendar+jithendar-com (kubernetes repo: deploy/minikube/harbor/registry.py ci-robots)
-HARBOR_PASSWORD|secret|required|jithendar.com moks-cms practice-programming aws-vpc ansible kubernetes tools|that robot's secret
 MK4_CI_TOKEN|secret|required|jithendar.com practice-programming|cluster: jithendar/github-ci-deployer-token
 MK4_CI_APPLY_TOKEN|secret|required|jithendar.com practice-programming|cluster: jithendar/github-ci-applier-token
 MK4_API_SERVER|var|required|jithendar.com practice-programming kubernetes tools|copied from an existing repository variable
@@ -59,12 +57,8 @@ MINIKUBE_DEPLOY|var|required|jithendar.com|true: deploy-kubernetes.yml applies m
 PRACTICE_EXECUTOR_DEPLOY|var|required|practice-programming|true: practice CI deploys the executor
 RELEASE_NOTIFY_REPOS|var|required|moks-cms|moks-tech/jithendar.com (site repositories told about moks-cms releases)
 RELEASE_NOTIFY_TOKEN|secret|required|moks-cms|fine-grained token, owner moks-tech, repository jithendar.com, Contents: read and write
-DOCKER_USERNAME|secret|required|kubernetes|Docker Hub user (pulls without rate limits)
-DOCKER_PASSWORD|secret|required|kubernetes|Docker Hub access token
 AWS_ROLE_ARN|secret|optional|aws-vpc ansible kubernetes tools|arn of the GitHub OIDC role (tools/infrastructure/github-oidc-role.tf)
 MK4_TERRAFORM_TOKEN|secret|optional|kubernetes|token for the Terraform runs on mk4
-DOCKERHUB_USERNAME|secret|optional|kubernetes tools|Docker Hub user (older workflows)
-DOCKERHUB_TOKEN|secret|optional|kubernetes tools|Docker Hub token (older workflows)
 EOF
 
 for tool in gh jq; do command -v "$tool" >/dev/null || { echo "needs $tool" >&2; exit 1; }; done
